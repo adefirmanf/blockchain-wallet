@@ -1,9 +1,15 @@
-import { SafeAreaView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { twMerge } from 'tailwind-merge';
 
-export const Container = ({ children }: { children: React.ReactNode }) => {
-  return <SafeAreaView className={styles.container}>{children}</SafeAreaView>;
-};
+interface ContainerProps {
+  children: React.ReactNode;
+  className?: string;
+}
 
-const styles = {
-  container: 'flex flex-1 m-6',
+export const Container = ({ children, className }: ContainerProps) => {
+  return (
+    <SafeAreaView className={twMerge('flex flex-1 m-6', className)}>
+      {children}
+    </SafeAreaView>
+  );
 };
